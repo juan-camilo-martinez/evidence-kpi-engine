@@ -77,4 +77,4 @@ This is a clean-room demo of the approach I use in a production system I built f
 
 ---
 
-Juan Camilo Martínez · AI Automation Engineer · [LinkedIn](https://www.linkedin.com/in/juancamilomartinez) · juan.kzz.mail@gmail.com
+Juan Camilo Martínez · AI Automation Engineer · [LinkedIn](https://www.linkedin.com/in/juan-camilo-mart%C3%ADnez-9131a7379/) · juan.kzz.mail@gmail.com
