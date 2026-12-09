@@ -73,7 +73,7 @@ Python 3.11+ · FastAPI · httpx · pytest · Docker. BM25 retrieval is implemen
 
 ## Note
 
-This is a clean-room demo of the approach I use in a production system I built for a client: monthly KPIs for 7 areas, calculated from the organization's own documents with RAG and a knowledge graph, a fallback cascade across 9 LLM providers, and tests as a deployment gate. The client's code and data are private. Everything here (the organization, the documents and the numbers) is fictional.
+This is a clean-room demo of the approach I used in a system I built for a client, which ran in production from April to December 2026: a strategic plan turned into 7 axes with goals, risks and tasks, a KPI engine fed by the organization's own documents through RAG and a knowledge graph, a three-tier LLM cascade (Groq, NVIDIA NIM, DeepSeek) with probes that catch retired models, and 4,700+ tests that gate every deploy inside Docker. Architecture write-up: [ai-systems-case-studies](https://github.com/juan-camilo-martinez/ai-systems-case-studies/blob/main/01-strategic-management-platform.md). The client's code and data are private. Everything here (the organization, the documents and the numbers) is fictional.
 
 ---
 
