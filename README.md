@@ -1,5 +1,7 @@
 # evidence-kpi-engine
 
+**[Open the live demo](https://juan-camilo-martinez.github.io/evidence-kpi-engine/)**: pick a KPI to see its source sentence, or give the guard a wrong answer. Rebuild it with `python -m ekpi demo 2026-10`.
+
 Monthly KPIs computed from an organization's own documents. Every number comes with the exact sentence it was taken from, and when no document backs a value, the engine reports that instead of filling the gap.
 
 ![KPI report for a fictional organization](docs/report-2026-10.png)
@@ -58,7 +60,7 @@ docker run -p 8000:8000 evidence-kpi-engine
 
 ## Tests
 
-31 tests, all offline. Among them:
+34 tests, all offline. Among them:
 
 - a provider that returns a made-up figure with a made-up quote is rejected, and the next provider answers;
 - a real quote paired with the wrong number is rejected;

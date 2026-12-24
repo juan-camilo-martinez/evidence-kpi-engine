@@ -1,4 +1,4 @@
-"""Command line: python -m ekpi report 2026-10 | check-models | serve"""
+"""Command line: python -m ekpi report 2026-10 | demo 2026-10 | check-models | serve"""
 
 from __future__ import annotations
 
@@ -10,6 +10,7 @@ from pathlib import Path
 
 from . import models_watch
 from .config import DEFAULT_DOCS_DIR, load_kpis, load_provider_specs
+from .demo import build_data, render_demo
 from .engine import OK, compute_month
 from .providers import build_providers
 from .report import display_number, render_html
@@ -29,6 +30,14 @@ def cmd_report(args: argparse.Namespace) -> int:
         Path(args.html).parent.mkdir(parents=True, exist_ok=True)
         Path(args.html).write_text(render_html(results), encoding="utf-8")
         print(f"\nHTML report written to {args.html}")
+    return 0
+
+
+def cmd_demo(args: argparse.Namespace) -> int:
+    out = Path(args.out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(render_demo(build_data(args.month)), encoding="utf-8", newline="\n")
+    print(f"Demo page written to {out}")
     return 0
 
 
@@ -56,6 +65,11 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--json", action="store_true")
     p.add_argument("--html", help="write an HTML report to this path")
     p.set_defaults(func=cmd_report)
+
+    p = sub.add_parser("demo", help="build the static demo page")
+    p.add_argument("month", help="YYYY-MM")
+    p.add_argument("--out", default="docs/index.html")
+    p.set_defaults(func=cmd_demo)
 
     p = sub.add_parser("check-models", help="warn about retiring models")
     p.set_defaults(func=cmd_check_models)
