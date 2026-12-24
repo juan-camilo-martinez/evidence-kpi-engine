@@ -60,10 +60,11 @@ docker run -p 8000:8000 evidence-kpi-engine
 
 ## Tests
 
-34 tests, all offline. Among them:
+52 tests, all offline. Among them:
 
 - a provider that returns a made-up figure with a made-up quote is rejected, and the next provider answers;
 - a real quote paired with the wrong number is rejected;
+- part of a number is rejected: neither 48 nor 8,250 passes for "USD 48,250", even if the quote itself is cut short;
 - citing a document that doesn't exist is rejected;
 - the revenue target in the finance summary is never reported as actual revenue;
 - every accepted value points to the exact characters of its quote in the source file;
